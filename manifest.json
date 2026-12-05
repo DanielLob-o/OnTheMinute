@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lobo.on-the-minute",
   "name": "OnTheMinute",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Daniel Lobo",
   "license": "MIT",
   "description": "Customizable EMOM (Every Minute On the Minute) workout timer with per-minute and 5-second-warning cues, plus session history.",

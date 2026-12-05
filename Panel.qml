@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -20,7 +21,7 @@ Panel {
   readonly property var barIdentity: hostWidget || root
   property int expandedHistoryIndex: -1
 
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   // Local wrappers so the theme (foreground/font) is bound once instead of
@@ -166,12 +167,12 @@ Panel {
           color: root.contentForeground
           font.family: root.contentFontFamily
           font.pixelSize: Style.font.body
-          selectionColor: Style.selectionFillFor(root.contentForeground, Color.accent)
+          selectionColor: Style.selectionFillFor(root.contentForeground, Commons.Color.accent)
           selectedTextColor: root.contentForeground
           placeholderTextColor: Qt.darker(root.contentForeground, 1.6)
 
           readonly property bool _focused: activeFocus
-          readonly property var _borderSpec: Border.controlSpec(_focused ? "focus" : (hovered ? "hover-cursor" : "normal"), root.contentForeground, Color.accent)
+          readonly property var _borderSpec: Border.controlSpec(_focused ? "focus" : (hovered ? "hover-cursor" : "normal"), root.contentForeground, Commons.Color.accent)
 
           leftPadding: Style.spacing.controlPaddingX + Border.left(_borderSpec)
           rightPadding: Style.spacing.controlPaddingX + Border.right(_borderSpec)
@@ -179,7 +180,7 @@ Panel {
           bottomPadding: Style.spacing.inputPaddingY + Border.bottom(_borderSpec)
 
           background: BorderSurface {
-            color: Style.controlFill(exercisesField._focused, exercisesField.hovered, root.contentForeground, Color.accent)
+            color: Style.controlFill(exercisesField._focused, exercisesField.hovered, root.contentForeground, Commons.Color.accent)
             borderSpec: exercisesField._borderSpec
             radius: Style.cornerRadius
           }

@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import Quickshell.Io
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -73,7 +74,7 @@ Item {
     id: panel
     visible: root.opened
     anchors { top: true; bottom: true; left: true; right: true }
-    color: Color.background
+    color: Commons.Color.background
     WlrLayershell.namespace: "on-the-minute-overlay"
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
@@ -99,7 +100,7 @@ Item {
         Text {
           anchors.horizontalCenter: parent.horizontalCenter
           text: root.displayText
-          color: Color.foreground
+          color: Commons.Color.foreground
           font.family: Style.font.family
           font.pixelSize: 160
           font.bold: true
@@ -119,7 +120,7 @@ Item {
               horizontalAlignment: Text.AlignHCenter
               wrapMode: Text.WordWrap
               text: modelData
-              color: Color.foreground
+              color: Commons.Color.foreground
               font.family: Style.font.family
               font.pixelSize: Style.font.title
             }
@@ -130,7 +131,7 @@ Item {
           anchors.horizontalCenter: parent.horizontalCenter
           visible: !root.running
           text: "Esc to close · configure from the bar widget"
-          color: Qt.darker(Color.foreground, 1.5)
+          color: Qt.darker(Commons.Color.foreground, 1.5)
           font.family: Style.font.family
           font.pixelSize: Style.font.body
         }

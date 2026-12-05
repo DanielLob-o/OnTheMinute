@@ -83,6 +83,11 @@ BarWidget {
     ? Model.formatClock(root.configuredMinutes - root.minuteIndex - 1, root.secondsLeft)
     : "EMOM"
 
+  // On a left/right bar the label is stacked one short line per bar cell,
+  // the same layout panels/clock/BarWidget.qml uses. `root.vertical` and
+  // `root.barSize` come from the BarWidget base and follow the bar live.
+  readonly property var verticalLines: Model.verticalLines(root.displayText)
+
   // ---- Live state file for Overlay.qml. Written on every state change
   //      rather than polled; Overlay.qml watches it with FileView's
   //      watchChanges, the same "write, watch, react" shape the image
@@ -237,15 +242,36 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.displayText
-    labelVisible: true
+    text: root.vertical ? "" : root.displayText
+    labelVisible: !root.vertical
     hasVisualContent: true
+    fixedWidth: root.vertical ? root.barSize : -1
+    fixedHeight: root.vertical ? root.verticalLines.length * Style.bar.iconSlot : -1
     horizontalMargin: 8.75
     verticalPadding: 8.75
 
     onPressed: function(b) {
       if (b === Qt.RightButton) root.openBigView()
       else root.togglePanel()
+    }
+
+    Column {
+      visible: root.vertical
+      anchors.fill: parent
+
+      Repeater {
+        model: root.verticalLines
+
+        OpticalGlyph {
+          required property string modelData
+          width: button.width
+          height: Style.bar.iconSlot
+          text: modelData
+          fontFamily: button.fontFamily
+          fontSize: modelData.length > 2 ? button.fontSize * 0.9 : button.fontSize
+          color: button.foreground
+        }
+      }
     }
   }
 }
