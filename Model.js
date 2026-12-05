@@ -57,6 +57,21 @@ function formatClock(minutesLeft, secondsLeft) {
   return m + ":" + (s < 10 ? "0" : "") + s
 }
 
+// Stack of short lines for a vertical (left/right) bar, which is too narrow
+// for "9:41" or "EMOM" on one line. Uses the same "—" separator as the
+// built-in clock's vertical format: "9:41" -> ["9", "—", "41"],
+// "EMOM" -> ["EM", "OM"].
+function verticalLines(displayText) {
+  var text = String(displayText || "")
+  if (text.indexOf(":") !== -1) {
+    var parts = text.split(":")
+    return [parts[0], "—", parts[1]]
+  }
+  var lines = []
+  for (var i = 0; i < text.length; i += 2) lines.push(text.slice(i, i + 2))
+  return lines
+}
+
 // Compact local-time display for a session's ISO finishedAt, e.g.
 // "2026-08-15 20:32" — no seconds, no milliseconds, no T/Z.
 function formatSessionDate(isoString) {
